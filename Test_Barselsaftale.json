@@ -1,0 +1,175 @@
+{
+  "publicId": "00000000-0000-4000-8000-000000000001",
+  "arbejdsgangsskabelonGUID": "8b783693-f825-4b72-8034-d1de26085f14",
+  "arbejdsgangsnavn": "Barselsaftale",
+  "status": "Afleverer data",
+  "oprettetDen": "2027-01-03T11:00:00.97",
+  "blanketter": [
+    {
+      "blanketnavn": "Barselsaftale",
+      "id": 274,
+      "elementer": [
+        {
+          "identifier": "ElementTextfield",
+          "values": {
+            "tekst": "001234"
+          },
+          "children": []
+        },
+        {
+          "identifier": "ElementServiceplatformMedarb",
+          "values": {
+            "navn": "Testperson",
+            "organisationNavn": "Testenhed",
+            "cprNummer": "",
+            "naermesteLederEmail": "leder@example.invalid"
+          },
+          "children": []
+        },
+        {
+          "identifier": "antal_uger_med_loen",
+          "values": {
+            "number": "6"
+          },
+          "children": []
+        },
+        {
+          "identifier": "Barselsorlovmedløn",
+          "values": {
+            "startDato": "04-01-2027",
+            "slutDato": "14-02-2027"
+          },
+          "children": []
+        },
+        {
+          "identifier": "antal_uger_med_barselsdagpenge",
+          "values": {
+            "number": "8"
+          },
+          "children": []
+        },
+        {
+          "identifier": "ElementStartOgSlutDato-2",
+          "values": {
+            "startDato": "15-02-2027",
+            "slutDato": "11-04-2027"
+          },
+          "children": []
+        },
+        {
+          "identifier": "indlagt_i_forbindelse_med_foedsel",
+          "values": {
+            "yesSelected": "True"
+          },
+          "children": [
+            {
+              "identifier": "TestContainer",
+              "values": {},
+              "children": [
+                {
+                  "identifier": "ElementStartOgSlutDato",
+                  "values": {
+                    "startDato": "01-01-2027",
+                    "slutDato": "03-01-2027"
+                  },
+                  "children": []
+                },
+                {
+                  "identifier": "ElementUpload-2",
+                  "values": {
+                    "document-1": "TEST-A"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identifier": "udskyde_orlov",
+          "values": {
+            "yesSelected": "False"
+          },
+          "children": []
+        },
+        {
+          "identifier": "Fødselsdato",
+          "values": {
+            "dato": "01.01.2027"
+          },
+          "children": []
+        },
+        {
+          "identifier": "rolle",
+          "values": {
+            "multiSelectTekst": "Far"
+          },
+          "children": []
+        },
+        {
+          "identifier": "ElementPhone",
+          "values": {
+            "telefonnummer": "+4500000000"
+          },
+          "children": []
+        },
+        {
+          "identifier": "ElementEmail",
+          "values": {
+            "email": "test@example.invalid"
+          },
+          "children": []
+        },
+        {
+          "identifier": "overdraget_orlov_fra_anden_foraelder",
+          "values": {
+            "yesSelected": "True"
+          },
+          "children": [
+            {
+              "identifier": "TestContainer",
+              "values": {},
+              "children": [
+                {
+                  "identifier": "ElementNumber",
+                  "values": {
+                    "number": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "identifier": "ElementUpload",
+                  "values": {
+                    "document-1": "TEST-B"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identifier": "bemaerkninger",
+          "values": {
+            "tekst": "Syntetisk test – æøå"
+          },
+          "children": []
+        },
+        {
+          "identifier": "forlaenge_orlov",
+          "values": {
+            "yesSelected": "False"
+          },
+          "children": []
+        },
+        {
+          "identifier": "ElementCheckBox",
+          "values": {
+            "isChecked": "True"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

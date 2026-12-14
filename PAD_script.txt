@@ -1,0 +1,4 @@
+import runpy
+
+engine = runpy.run_path(r"C:\RPA\xflow\xflow_datatabel.py")
+engine["emit"](r"%XFlowJsonPath%")

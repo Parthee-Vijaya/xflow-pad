@@ -1,0 +1,826 @@
+{
+  "columns": [
+    "ID",
+    "Forretningsfelt",
+    "JSON-identifier",
+    "Værdifelt i JSON",
+    "Datatype",
+    "Påkrævet",
+    "Værdi",
+    "Matchstatus",
+    "Bruges i step/gateway",
+    "Kilde",
+    "Bemærkning / afklaring"
+  ],
+  "profiles": {
+    "8b783693-f825-4b72-8034-d1de26085f14": {
+      "blanket_name": "Barselsaftale",
+      "fields": [
+        {
+          "id": "D01",
+          "name": "Medarbejdernummer (MA-nr.)",
+          "identifier": "ElementTextfield",
+          "value_path": "values.tekst",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Opslag i SAP, P-mappe, mails",
+          "origin": "JSON fra xFlow",
+          "note": "MA-nr. ligger i et generisk tekstfelt; identifier bør navngives entydigt.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementTextfield",
+            "keys": [
+              "tekst"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D02",
+          "name": "Medarbejdernavn",
+          "identifier": "ElementServiceplatformMedarb",
+          "value_path": "values.navn",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Fejl- og kvitteringsmails",
+          "origin": "JSON fra xFlow",
+          "note": "Medarbejderoplysninger leveres samlet af serviceplatform-elementet.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementServiceplatformMedarb",
+            "keys": [
+              "navn"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D03",
+          "name": "CPR-nummer",
+          "identifier": "ElementServiceplatformMedarb",
+          "value_path": "values.cprNummer",
+          "data_type": "Tekst / følsomt",
+          "required": "Betinget",
+          "used_in": "Alternativ identifikation",
+          "origin": "JSON fra xFlow",
+          "note": "Feltet findes, men er tomt i eksemplet. Afklar om CPR er nødvendigt.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementServiceplatformMedarb",
+            "keys": [
+              "cprNummer"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D04",
+          "name": "Afdeling / organisationsenhed",
+          "identifier": "ElementServiceplatformMedarb",
+          "value_path": "values.organisationNavn",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Find vagtplansansvarlig",
+          "origin": "JSON eller SAP",
+          "note": "Kan også findes som values.organisation.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementServiceplatformMedarb",
+            "keys": [
+              "organisationNavn",
+              "organisation"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D05",
+          "name": "Sagsbehandlernummer",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Tekst",
+          "required": "Nej",
+          "used_in": "Find modtagermail",
+          "origin": "SAP PA20, infotype 0001",
+          "note": "Sagsbehandlernummer findes ikke i JSON-eksemplet og skal hentes i SAP eller opslag.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer opslag i SAP"
+          }
+        },
+        {
+          "id": "D06",
+          "name": "Sagsbehandler-mail",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "E-mail",
+          "required": "Betinget",
+          "used_in": "Kvitteringsmail",
+          "origin": "Opslagsliste",
+          "note": "Sagsbehandler-mail findes ikke; medarbejderens og lederens mail findes, men er ikke samme felt.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer opslag af sagsbehandler-mail"
+          }
+        },
+        {
+          "id": "D07",
+          "name": "Tidsadministration markeret",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Gateway G08",
+          "origin": "JSON eller SAP 9013",
+          "note": "Tidsadministration findes ikke i JSON-eksemplet; skal hentes i SAP 9013.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer opslag i SAP"
+          }
+        },
+        {
+          "id": "D08",
+          "name": "Vagtplan markeret",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Gateway G08",
+          "origin": "JSON eller SAP 9013",
+          "note": "Vagtplan findes ikke i JSON-eksemplet; skal hentes i SAP 9013.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer opslag i SAP"
+          }
+        },
+        {
+          "id": "D09",
+          "name": "Antal uger med løn",
+          "identifier": "antal_uger_med_loen",
+          "value_path": "values.number",
+          "data_type": "Decimaltal",
+          "required": "Ja",
+          "used_in": "Gateway G01 og G05",
+          "origin": "JSON fra xFlow",
+          "note": "Værdien leveres som tekst og skal konverteres til tal.",
+          "parse_as": "number",
+          "source": {
+            "kind": "element",
+            "identifier": "antal_uger_med_loen",
+            "keys": [
+              "number"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D10",
+          "name": "Startdato - orlov med løn",
+          "identifier": "Barselsorlovmedløn",
+          "value_path": "values.startDato",
+          "data_type": "Dato",
+          "required": "Ja",
+          "used_in": "G01, G06 og SAP",
+          "origin": "JSON fra xFlow",
+          "note": "Datoformat er DD-MM-ÅÅÅÅ og skal parses eksplicit.",
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "Barselsorlovmedløn",
+            "keys": [
+              "startDato"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D11",
+          "name": "Slutdato - orlov med løn",
+          "identifier": "Barselsorlovmedløn",
+          "value_path": "values.slutDato",
+          "data_type": "Dato",
+          "required": "Ja",
+          "used_in": "G01 og SAP",
+          "origin": "JSON fra xFlow",
+          "note": "Datoformat er DD-MM-ÅÅÅÅ.",
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "Barselsorlovmedløn",
+            "keys": [
+              "slutDato"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D12",
+          "name": "Antal uger med barselsdagpenge",
+          "identifier": "antal_uger_med_barselsdagpenge",
+          "value_path": "values.number",
+          "data_type": "Decimaltal",
+          "required": "Ja",
+          "used_in": "Gateway G02 og G04",
+          "origin": "JSON fra xFlow",
+          "note": "Værdien leveres som tekst og skal konverteres til tal.",
+          "parse_as": "number",
+          "source": {
+            "kind": "element",
+            "identifier": "antal_uger_med_barselsdagpenge",
+            "keys": [
+              "number"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D13",
+          "name": "Startdato - barselsdagpenge",
+          "identifier": "ElementStartOgSlutDato-2",
+          "value_path": "values.startDato",
+          "data_type": "Dato",
+          "required": "Ja",
+          "used_in": "G02 og SAP",
+          "origin": "JSON fra xFlow",
+          "note": "Generisk identifier; koblingen bør fastholdes via elementets id eller omdøbes i blanketten.",
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementStartOgSlutDato-2",
+            "keys": [
+              "startDato"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D14",
+          "name": "Slutdato - barselsdagpenge",
+          "identifier": "ElementStartOgSlutDato-2",
+          "value_path": "values.slutDato",
+          "data_type": "Dato",
+          "required": "Ja",
+          "used_in": "G02 og SAP",
+          "origin": "JSON fra xFlow",
+          "note": "Datoformat er DD-MM-ÅÅÅÅ.",
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementStartOgSlutDato-2",
+            "keys": [
+              "slutDato"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D15",
+          "name": "Har været indlagt ifm. fødslen",
+          "identifier": "indlagt_i_forbindelse_med_foedsel",
+          "value_path": "values.yesSelected",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Gateway G03",
+          "origin": "JSON fra xFlow",
+          "note": "Konvertér tekstværdien True/False til boolesk værdi.",
+          "parse_as": "answer",
+          "source": {
+            "kind": "element",
+            "identifier": "indlagt_i_forbindelse_med_foedsel",
+            "keys": [
+              "yesSelected"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D16",
+          "name": "Startdato - indlæggelse",
+          "identifier": "ElementStartOgSlutDato",
+          "value_path": "values.startDato",
+          "data_type": "Dato",
+          "required": "Betinget",
+          "used_in": "Gateway G03/G06",
+          "origin": "JSON fra xFlow",
+          "note": "Feltet ligger som child under D15-elementet.",
+          "when": "D15",
+          "required_when_active": true,
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementStartOgSlutDato",
+            "keys": [
+              "startDato"
+            ],
+            "under": "indlagt_i_forbindelse_med_foedsel"
+          }
+        },
+        {
+          "id": "D17",
+          "name": "Slutdato - indlæggelse",
+          "identifier": "ElementStartOgSlutDato",
+          "value_path": "values.slutDato",
+          "data_type": "Dato",
+          "required": "Betinget",
+          "used_in": "Gateway G03/G06",
+          "origin": "JSON fra xFlow",
+          "note": "Feltet ligger som child under D15-elementet.",
+          "when": "D15",
+          "required_when_active": true,
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementStartOgSlutDato",
+            "keys": [
+              "slutDato"
+            ],
+            "under": "indlagt_i_forbindelse_med_foedsel"
+          }
+        },
+        {
+          "id": "D18",
+          "name": "Dokumentation for indlæggelse vedlagt",
+          "identifier": "ElementUpload-2",
+          "value_path": "values.document-1",
+          "data_type": "Ja/Nej",
+          "required": "Betinget",
+          "used_in": "Besked til Team LEO",
+          "origin": "JSON/vedhæftning",
+          "note": "Dokument-ID findes. HarUploadetFiler er deklareret, men ikke leveret som value.",
+          "when": "D15",
+          "parse_as": "has_document",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementUpload-2",
+            "keys": [
+              "document-1"
+            ],
+            "under": "indlagt_i_forbindelse_med_foedsel"
+          }
+        },
+        {
+          "id": "D19",
+          "name": "Vil medarbejder udskyde orlov",
+          "identifier": "udskyde_orlov",
+          "value_path": "values.yesSelected",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Gateway G07",
+          "origin": "JSON fra xFlow",
+          "note": "Konvertér tekstværdien True/False til boolesk værdi.",
+          "parse_as": "answer",
+          "source": {
+            "kind": "element",
+            "identifier": "udskyde_orlov",
+            "keys": [
+              "yesSelected"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D20",
+          "name": "Udskydelse - antal uger",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Decimaltal",
+          "required": "Betinget",
+          "used_in": "Advisering/validering",
+          "origin": "JSON fra xFlow",
+          "note": "Antal uger for udskydelse findes ikke i JSON-eksemplet.",
+          "when": "D19",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer feltkort for udskydelse",
+            "report_issue": true
+          }
+        },
+        {
+          "id": "D21",
+          "name": "Udskydelse - startdato",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Dato",
+          "required": "Nej",
+          "used_in": "Advisering/validering",
+          "origin": "JSON fra xFlow",
+          "note": "Startdato for udskydelse findes ikke i JSON-eksemplet.",
+          "when": "D19",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer feltkort for udskydelse"
+          }
+        },
+        {
+          "id": "D22",
+          "name": "Udskydelse - slutdato",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Dato",
+          "required": "Nej",
+          "used_in": "Advisering/validering",
+          "origin": "JSON fra xFlow",
+          "note": "Slutdato for udskydelse findes ikke i JSON-eksemplet.",
+          "when": "D19",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer feltkort for udskydelse"
+          }
+        },
+        {
+          "id": "D23",
+          "name": "Blanket-/sags-ID",
+          "identifier": "",
+          "value_path": "publicId",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Sporing og log",
+          "origin": "JSON fra xFlow",
+          "note": "Brug publicId som korrelations-ID for hele sagen.",
+          "parse_as": "text",
+          "source": {
+            "kind": "root",
+            "keys": [
+              "publicId"
+            ]
+          }
+        },
+        {
+          "id": "D24",
+          "name": "Modtagelsesdato",
+          "identifier": "",
+          "value_path": "oprettetDen",
+          "data_type": "Dato/tid",
+          "required": "Ja",
+          "used_in": "Log og frister",
+          "origin": "Mail/JSON",
+          "note": "Eksemplet indeholder oprettetDen og sidstAendretDen, men ingen tidszone. Værdien viser oprettelsestidspunktet i xFlow. Modtagelsestid for mailen hentes fra Outlook.",
+          "parse_as": "datetime",
+          "source": {
+            "kind": "root",
+            "keys": [
+              "oprettetDen"
+            ]
+          }
+        },
+        {
+          "id": "D25",
+          "name": "Vedhæftede filer",
+          "identifier": "ElementUpload / ElementUpload-2",
+          "value_path": "values.document-1",
+          "data_type": "Liste",
+          "required": "Nej",
+          "used_in": "P-mappe/dokumentation",
+          "origin": "Mail/JSON",
+          "note": "Bilag findes som dokument-ID under de relevante upload-elementer, ikke som samlet liste. Værdi er en JSON-liste på tekstform. Outlook-vedhæftninger indgår via et separat opslag.",
+          "parse_as": "text",
+          "source": {
+            "kind": "documents",
+            "selectors": [
+              {
+                "identifier": "ElementUpload-2",
+                "under": "indlagt_i_forbindelse_med_foedsel",
+                "when": "D15"
+              },
+              {
+                "identifier": "ElementUpload",
+                "under": "overdraget_orlov_fra_anden_foraelder",
+                "when": "D35"
+              }
+            ]
+          }
+        },
+        {
+          "id": "D26",
+          "name": "Vagtplansansvarlig mail",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "E-mail",
+          "required": "Betinget",
+          "used_in": "Besked ved vagtplansbruger",
+          "origin": "Liste orgenhed.xlsx kol. F",
+          "note": "Vagtplansansvarlig mail findes ikke i JSON og skal findes via organisationsopslag.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer organisationsopslag"
+          }
+        },
+        {
+          "id": "D27",
+          "name": "Robotresultat",
+          "identifier": "",
+          "value_path": "",
+          "data_type": "Kode",
+          "required": "Afledt",
+          "used_in": "Log og arkivering",
+          "origin": "Robot",
+          "note": "Robotresultat oprettes af automatiseringen og kommer ikke fra JSON.",
+          "source": {
+            "kind": "deferred",
+            "status": "Afventer robotresultat"
+          }
+        },
+        {
+          "id": "D28",
+          "name": "Arbejdsgangsnavn",
+          "identifier": "",
+          "value_path": "arbejdsgangsnavn",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "P01/P02",
+          "origin": "JSON",
+          "note": "Kan bruges til at kontrollere, at korrekt arbejdsgang er modtaget.",
+          "parse_as": "text",
+          "source": {
+            "kind": "root",
+            "keys": [
+              "arbejdsgangsnavn"
+            ]
+          }
+        },
+        {
+          "id": "D29",
+          "name": "Arbejdsgangsstatus",
+          "identifier": "",
+          "value_path": "status",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "P01/P02",
+          "origin": "JSON",
+          "note": "Kontrollér eventuelt at status er forventet før behandling.",
+          "parse_as": "text",
+          "source": {
+            "kind": "root",
+            "keys": [
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "D30",
+          "name": "Fødselsdato",
+          "identifier": "Fødselsdato",
+          "value_path": "values.dato",
+          "data_type": "Dato",
+          "required": "Ja",
+          "used_in": "Datovalidering og barselsregler",
+          "origin": "JSON",
+          "note": "Afvigende datoformat DD.MM.ÅÅÅÅ i forhold til periodefelterne.",
+          "parse_as": "date",
+          "source": {
+            "kind": "element",
+            "identifier": "Fødselsdato",
+            "keys": [
+              "dato"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D31",
+          "name": "Rolle i forbindelse med fødslen",
+          "identifier": "rolle",
+          "value_path": "values.multiSelectTekst",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Regelvalg",
+          "origin": "JSON",
+          "note": "Kan påvirke hvilke perioder og maksimumregler der gælder.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "rolle",
+            "keys": [
+              "multiSelectTekst",
+              "multiSelectValgteTekst"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D32",
+          "name": "Kontakttelefon",
+          "identifier": "ElementPhone",
+          "value_path": "values.telefonnummer",
+          "data_type": "Tekst",
+          "required": "Ja",
+          "used_in": "Fejlkontakt",
+          "origin": "JSON",
+          "note": "Behandles som tekst.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementPhone",
+            "keys": [
+              "telefonnummer"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D33",
+          "name": "Privat e-mailadresse",
+          "identifier": "ElementEmail",
+          "value_path": "values.email",
+          "data_type": "E-mail",
+          "required": "Ja",
+          "used_in": "Fejlkontakt",
+          "origin": "JSON",
+          "note": "Afklar om privat e-mail må anvendes af robotten.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementEmail",
+            "keys": [
+              "email"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D34",
+          "name": "Nærmeste leders e-mail",
+          "identifier": "ElementServiceplatformMedarb",
+          "value_path": "values.naermesteLederEmail",
+          "data_type": "E-mail",
+          "required": "Nej",
+          "used_in": "Evt. orientering",
+          "origin": "JSON",
+          "note": "Feltet leveres fra serviceplatform-elementet.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementServiceplatformMedarb",
+            "keys": [
+              "naermesteLederEmail"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D35",
+          "name": "Overdraget orlov fra anden forælder",
+          "identifier": "overdraget_orlov_fra_anden_foraelder",
+          "value_path": "values.yesSelected",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Regelvalg",
+          "origin": "JSON",
+          "note": "Ved Ja findes antal uger og dokumentation som children.",
+          "parse_as": "answer",
+          "source": {
+            "kind": "element",
+            "identifier": "overdraget_orlov_fra_anden_foraelder",
+            "keys": [
+              "yesSelected"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D36",
+          "name": "Antal overdragne uger",
+          "identifier": "ElementNumber",
+          "value_path": "values.number",
+          "data_type": "Heltal",
+          "required": "Betinget",
+          "used_in": "Regelvalg",
+          "origin": "JSON",
+          "note": "Child under D35; værdien leveres som tekst.",
+          "when": "D35",
+          "required_when_active": true,
+          "parse_as": "integer",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementNumber",
+            "keys": [
+              "number"
+            ],
+            "under": "overdraget_orlov_fra_anden_foraelder"
+          }
+        },
+        {
+          "id": "D37",
+          "name": "Dokumentation for overdraget orlov",
+          "identifier": "ElementUpload",
+          "value_path": "values.document-1",
+          "data_type": "Dokument-ID",
+          "required": "Betinget",
+          "used_in": "Dokumentkontrol",
+          "origin": "JSON",
+          "note": "Child under D35.",
+          "when": "D35",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementUpload",
+            "keys": [
+              "document-1"
+            ],
+            "under": "overdraget_orlov_fra_anden_foraelder"
+          }
+        },
+        {
+          "id": "D38",
+          "name": "Bemærkninger",
+          "identifier": "bemaerkninger",
+          "value_path": "values.tekst",
+          "data_type": "Tekst",
+          "required": "Nej",
+          "used_in": "Manuel vurdering",
+          "origin": "JSON",
+          "note": "Tom streng i eksemplet.",
+          "parse_as": "text",
+          "source": {
+            "kind": "element",
+            "identifier": "bemaerkninger",
+            "keys": [
+              "tekst"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D39",
+          "name": "Forlænge orlov",
+          "identifier": "forlaenge_orlov",
+          "value_path": "values.yesSelected",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "Ny gateway",
+          "origin": "JSON",
+          "note": "Fremgår af JSON, men var ikke med i første datatabel.",
+          "parse_as": "answer",
+          "source": {
+            "kind": "element",
+            "identifier": "forlaenge_orlov",
+            "keys": [
+              "yesSelected"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D40",
+          "name": "Accept/afkrydsning",
+          "identifier": "ElementCheckBox",
+          "value_path": "values.isChecked",
+          "data_type": "Ja/Nej",
+          "required": "Ja",
+          "used_in": "P02",
+          "origin": "JSON",
+          "note": "Afklar hvad afkrydsningen juridisk/forretningsmæssigt bekræfter.",
+          "parse_as": "boolean",
+          "source": {
+            "kind": "element",
+            "identifier": "ElementCheckBox",
+            "keys": [
+              "isChecked"
+            ],
+            "top_level": true
+          }
+        },
+        {
+          "id": "D41",
+          "name": "Arbejdsgangsskabelon-GUID",
+          "identifier": "",
+          "value_path": "arbejdsgangsskabelonGUID",
+          "data_type": "GUID",
+          "required": "Ja",
+          "used_in": "P01/P02",
+          "origin": "JSON",
+          "note": "Stabil teknisk identifikation af blanketversionen.",
+          "parse_as": "uuid",
+          "source": {
+            "kind": "root",
+            "keys": [
+              "arbejdsgangsskabelonGUID"
+            ]
+          }
+        },
+        {
+          "id": "D42",
+          "name": "Blanket-ID",
+          "identifier": "",
+          "value_path": "blanketter[match].id",
+          "data_type": "Heltal",
+          "required": "Ja",
+          "used_in": "P01/P02",
+          "origin": "JSON",
+          "note": "Kan bruges til versions- og strukturkontrol.",
+          "parse_as": "integer",
+          "source": {
+            "kind": "blanket",
+            "keys": [
+              "id"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
